@@ -15,7 +15,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 const siteTitle = "Sharan Patil — BTech CSE & Systems Explorer";
 const siteDescription =
-  "First-year BTech CSE student at Poojya Doddappa Appa College of Engineering, Kalaburagi. Exploring systems, C, and algorithms.";
+  "Sophomore BTech CSE student at Poojya Doddappa Appa College of Engineering, Kalaburagi. Exploring systems, C, and algorithms.";
 
 export const metadata: Metadata = {
   title: siteTitle,

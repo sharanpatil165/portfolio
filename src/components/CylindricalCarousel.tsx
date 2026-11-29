@@ -54,7 +54,7 @@ export function CylindricalCarousel() {
               {PROFILE.fullName} · {PROFILE.location}
             </span>
             <p className="text-[clamp(1.15rem,2.1vw,1.65rem)] font-medium leading-[1.45] tracking-[-0.02em] text-white mb-7 max-w-[46ch]">
-              First-year BTech CSE student at {PROFILE.college}. Started with C
+              Sophomore BTech CSE student at {PROFILE.college}. Started with C
               close to the metal — exploring systems, algorithms, and building
               programs that actually run.
             </p>

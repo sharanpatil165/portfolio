@@ -41,7 +41,7 @@ export function DarkEditorialBand() {
               </strong>{" "}
               — everyone calls me{" "}
               <strong className="text-white font-medium">Sharan</strong> (or{" "}
-              {PROFILE.nickname}). I&apos;m a first-year BTech Computer Science
+              {PROFILE.nickname}). I&apos;m a sophomore BTech Computer Science
               student at{" "}
               <strong className="text-white font-medium">
                 {PROFILE.college}

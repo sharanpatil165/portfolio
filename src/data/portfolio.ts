@@ -47,9 +47,9 @@ export const PROFILE = {
   fullLocation: "Kalaburagi, Karnataka · India",
   college: "Poojya Doddappa Appa College of Engineering",
   degree: "BTech Computer Science & Engineering",
-  degreeYears: "AUG 2025 — 2029 · 1ST YEAR",
+  degreeYears: "AUG 2025 — 2029 · SOPHOMORE",
   heroLeft: {
-    bold: "First-year BTech CSE student",
+    bold: "Sophomore BTech CSE student",
     rest: " at Poojya Doddappa Appa College of Engineering, currently based in ",
     boldEnd: "Kalaburagi",
   },
@@ -100,7 +100,7 @@ export const PROJECTS: ProjectItem[] = [
     theme: "warm",
     shaderColors: {
       primary: "#1a1118",
-      secondary: "#7e22ce",
+      secondary: "#22ce3015",
       accent: "#e879f9",
     },
   },

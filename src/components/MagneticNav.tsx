@@ -9,13 +9,19 @@ export function MagneticNav() {
   return (
     <header className="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-black/[0.06]">
       <div className="w-full max-w-[1440px] mx-auto px-[clamp(1.25rem,3.5vw,3rem)] h-16 flex items-center justify-between">
-        <RollingText
-          as="a"
-          href="#top"
-          className="font-mono text-[0.75rem] font-medium tracking-[0.08em] uppercase text-[#0b0b0c]"
-        >
-          {PROFILE.name}
-        </RollingText>
+        <div className="flex items-center gap-2">
+          <span
+            className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"
+            aria-hidden="true"
+          />
+          <RollingText
+            as="a"
+            href="#top"
+            className="font-mono text-[0.75rem] font-medium tracking-[0.08em] uppercase text-[#0b0b0c]"
+          >
+            {PROFILE.location}
+          </RollingText>
+        </div>
 
         <nav
           aria-label="Primary navigation"

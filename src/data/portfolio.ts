@@ -163,7 +163,7 @@ export const ALL_REPOSITORIES: RepoSummary[] = [
   {
     name: "C-PRACTICE",
     language: "C",
-    description: "basic C programs — arrays, strings, matrices and algorithms",
+    description: "Basic C programs — arrays, strings, matrices and algorithms",
     url: "https://github.com/sharanpatil165/C-PRACTICE",
     pinned: true,
   },
@@ -207,7 +207,7 @@ export const STACK_BADGES = [
   "Linux",
   "Git",
   "DSA",
-  "PDACOEK",
+  "PDACEK",
 ];
 
 export const HUMAN_CARDS: HumanCardItem[] = [

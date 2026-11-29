@@ -1,28 +1,45 @@
 import type { Metadata } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import "./globals.css";
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+});
+
+const siteTitle = "Sharan Patil — BTech CSE & Systems Explorer";
+const siteDescription =
+  "First-year BTech CSE student at Poojya Doddappa Appa College of Engineering, Kalaburagi. Exploring systems, C, and algorithms.";
+
 export const metadata: Metadata = {
-  title: "Sharan Patil — BTech CSE & Systems Explorer",
-  description:
-    "First-year BTech CSE student at Poojya Doddappa Appa College of Engineering, Kalaburagi. Exploring systems, C, and algorithms.",
+  title: siteTitle,
+  description: siteDescription,
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    type: "website",
+    locale: "en_IN",
+    siteName: "Sharan Patil",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased scroll-smooth">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html
+      lang="en"
+      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased scroll-smooth`}
+    >
       <body className="min-h-full flex flex-col bg-white text-[#0b0b0c] selection:bg-[#0b0b0c] selection:text-white overflow-x-hidden">
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>

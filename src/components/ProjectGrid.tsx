@@ -65,14 +65,27 @@ function ProjectCard({
         isLight ? "text-[#0b0b0c]" : "text-white"
       }`}
     >
-      {/* WebGL Background + Artwork — scales 1.05 on hover */}
+      {/* WebGL Background + Optional Image + Artwork — scales 1.05 on hover */}
       <div className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105">
+        {project.backgroundImage && (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.backgroundImage}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-black/85" />
+          </>
+        )}
         <WebGLDistortionCanvas
           primaryColor={project.shaderColors.primary}
           secondaryColor={project.shaderColors.secondary}
           accentColor={project.shaderColors.accent}
           hovered={hovered}
           mousePos={mousePos}
+          className={project.backgroundImage ? "opacity-45 mix-blend-screen" : ""}
         />
         <ProjectArtwork id={project.id} />
       </div>

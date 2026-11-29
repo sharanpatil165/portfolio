@@ -10,6 +10,7 @@ export interface ProjectItem {
   liveUrl?: string;
   cta: string;
   pinned?: boolean;
+  backgroundImage?: string;
   theme: "dark" | "cobalt" | "warm" | "light";
   shaderColors: {
     primary: string;
@@ -95,6 +96,7 @@ export const PROJECTS: ProjectItem[] = [
     url: "https://github.com/sharanpatil165/reverse-tor",
     cta: "View on GitHub ↗",
     pinned: true,
+    backgroundImage: "/images/reverse-tor-bg.jpg",
     theme: "warm",
     shaderColors: {
       primary: "#1a1118",

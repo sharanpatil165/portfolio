@@ -8,8 +8,8 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     <ReactLenis
       root
       options={{
-        lerp: 0.08,
-        duration: 1.2,
+        lerp: 0.16,
+        wheelMultiplier: 1.1,
         smoothWheel: true,
       }}
     >

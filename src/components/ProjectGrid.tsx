@@ -65,8 +65,8 @@ function ProjectCard({
         isLight ? "text-[#0b0b0c]" : "text-white"
       }`}
     >
-      {/* WebGL Background + Artwork — scales 1.04 on hover */}
-      <div className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]">
+      {/* WebGL Background + Artwork — scales 1.05 on hover */}
+      <div className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105">
         <WebGLDistortionCanvas
           primaryColor={project.shaderColors.primary}
           secondaryColor={project.shaderColors.secondary}

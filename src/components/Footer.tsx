@@ -1,12 +1,19 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useLenis } from "lenis/react";
 import { PROFILE } from "@/data/portfolio";
 import { RollingText } from "./RollingText";
 
 export function Footer() {
+  const lenis = useLenis();
+
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (lenis) {
+      lenis.scrollTo(0, { duration: 1.2 });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   return (

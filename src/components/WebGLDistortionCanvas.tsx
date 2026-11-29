@@ -12,6 +12,64 @@ interface WebGLDistortionCanvasProps {
   className?: string;
 }
 
+const DETAILED_CHARS = " .,:;-~=+*#%@&$W";
+
+function createAsciiBlocksAtlas(): THREE.CanvasTexture | null {
+  if (typeof document === "undefined") return null;
+
+  const cols = DETAILED_CHARS.length; // 16 glyphs per row
+  const rows = 2; // Row 0: Detailed ASCII, Row 1: Horizontal Blocks
+  const cellSize = 64;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = cols * cellSize;
+  canvas.height = rows * cellSize;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  ctx.fillStyle = "#000000";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Row 0: Detailed ASCII characters
+  ctx.fillStyle = "#ffffff";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = `600 ${Math.floor(cellSize * 0.72)}px "JetBrains Mono", ui-monospace, SFMono-Regular, monospace`;
+
+  for (let i = 0; i < cols; i++) {
+    const ch = DETAILED_CHARS[i];
+    if (ch !== " ") {
+      ctx.fillText(ch, i * cellSize + cellSize / 2, cellSize / 2 + 2);
+    }
+  }
+
+  // Row 1: Horizontal block bars (Grainrad BLOCKS pass)
+  for (let i = 0; i < cols; i++) {
+    const level = i / (cols - 1); // 0.0 -> 1.0
+    if (level <= 0.05) continue;
+
+    const x0 = i * cellSize;
+    const y0 = cellSize;
+    const padX = cellSize * 0.08;
+    const barW = (cellSize - padX * 2) * level;
+    const barH = cellSize * 0.48;
+    const barY = y0 + (cellSize - barH) / 2;
+
+    // Stepped horizontal block + subtle scanline split for texture
+    ctx.fillStyle = `rgba(255, 255, 255, ${0.35 + level * 0.65})`;
+    ctx.fillRect(x0 + padX, barY, barW, barH * 0.42);
+    ctx.fillRect(x0 + padX, barY + barH * 0.56, barW, barH * 0.42);
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.minFilter = THREE.LinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.needsUpdate = true;
+  return texture;
+}
+
 const VERTEX_SHADER = `
   varying vec2 vUv;
   uniform float uTime;
@@ -36,6 +94,24 @@ const FRAGMENT_SHADER = `
   uniform vec3 uPrimary;
   uniform vec3 uSecondary;
   uniform vec3 uAccent;
+  uniform sampler2D uAtlas;
+  uniform float uHasAtlas;
+
+  float hash21(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+  }
+
+  float sampleAtlas(float row, float glyphIndex, vec2 cellUv) {
+    float cols = 16.0;
+    float rows = 2.0;
+    float u = (glyphIndex + clamp(cellUv.x, 0.02, 0.98)) / cols;
+    // CanvasTexture has flipY = true: row 0 (top of canvas) is v in [0.5, 1.0]
+    float vBase = (rows - 1.0 - row) / rows;
+    float v = vBase + clamp(cellUv.y, 0.02, 0.98) / rows;
+    return texture2D(uAtlas, vec2(u, v)).r;
+  }
 
   void main() {
     vec2 uv = vUv;
@@ -56,11 +132,39 @@ const FRAGMENT_SHADER = `
     float glow = smoothstep(0.55, 0.0, dist) * (0.14 + 0.24 * uHover);
     vec3 color = mix(base, uAccent, glow);
 
-    // Crisp editorial micro-grid
-    vec2 grid = abs(fract(warpedUv * 8.0 - 0.5) - 0.5) / fwidth(warpedUv * 8.0);
-    float line = min(grid.x, grid.y);
-    float gridMask = 1.0 - min(line, 1.0);
-    color = mix(color, uAccent, gridMask * (0.045 + 0.05 * uHover));
+    if (uHasAtlas > 0.5) {
+      // Pass 1: Detailed ASCII grid
+      vec2 asciiGrid = vec2(44.0, 46.0);
+      vec2 asciiCell = floor(warpedUv * asciiGrid);
+      vec2 asciiUv = fract(warpedUv * asciiGrid);
+      vec2 asciiCenter = (asciiCell + 0.5) / asciiGrid;
+
+      float cellDist = length(asciiCenter - uMouse);
+      float cellFlow = sin(asciiCenter.x * 3.6 + uTime * 0.55) * cos(asciiCenter.y * 3.1 - uTime * 0.4);
+      float cellGlow = smoothstep(0.55, 0.0, cellDist) * (0.25 + 0.55 * uHover);
+      float shimmer = hash21(asciiCell + floor(uTime * 6.0)) * 0.14 * smoothstep(0.35, 0.0, cellDist) * uHover;
+      float asciiLum = clamp(0.28 + cellFlow * 0.28 + cellGlow + shimmer, 0.05, 0.99);
+      float asciiIdx = floor(asciiLum * 15.99);
+      float asciiMask = sampleAtlas(0.0, asciiIdx, asciiUv);
+
+      // Pass 2: Wider horizontal Blocks grid (Grainrad BLOCKS pass)
+      vec2 blockGrid = vec2(22.0, 46.0);
+      vec2 blockCell = floor(warpedUv * blockGrid);
+      vec2 blockUv = fract(warpedUv * blockGrid);
+      vec2 blockCenter = (blockCell + 0.5) / blockGrid;
+
+      float bDist = length(blockCenter - uMouse);
+      float bFlow = sin(blockCenter.x * 3.2 + uTime * 0.45) * cos(blockCenter.y * 2.8 - uTime * 0.35);
+      float bGlow = smoothstep(0.5, 0.0, bDist) * (0.2 + 0.5 * uHover);
+      float blockLum = clamp(0.22 + bFlow * 0.26 + bGlow, 0.05, 0.99);
+      float blockIdx = floor(blockLum * 15.99);
+      float blockMask = sampleAtlas(1.0, blockIdx, blockUv);
+
+      // Lighten blend mode between Detailed ASCII and Blocks
+      float hybridMask = max(asciiMask * 0.95, blockMask * 0.72);
+      float strength = 0.26 + 0.34 * uHover + 0.18 * smoothstep(0.45, 0.0, dist) * uHover;
+      color = mix(color, uAccent, hybridMask * strength);
+    }
 
     gl_FragColor = vec4(color, 1.0);
   }
@@ -105,6 +209,8 @@ export function WebGLDistortionCanvas({
       renderer.setSize(width, height);
       container.appendChild(renderer.domElement);
 
+      const atlasTexture = createAsciiBlocksAtlas();
+
       const uniforms = {
         uTime: { value: 0 },
         uHover: { value: 0 },
@@ -112,6 +218,8 @@ export function WebGLDistortionCanvas({
         uPrimary: { value: new THREE.Color(primaryColor) },
         uSecondary: { value: new THREE.Color(secondaryColor) },
         uAccent: { value: new THREE.Color(accentColor) },
+        uAtlas: { value: atlasTexture },
+        uHasAtlas: { value: atlasTexture ? 1.0 : 0.0 },
       };
 
       const geometry = new THREE.PlaneGeometry(2.2, 2.2, 24, 24);
@@ -160,6 +268,7 @@ export function WebGLDistortionCanvas({
         resizeObserver.disconnect();
         geometry.dispose();
         material.dispose();
+        atlasTexture?.dispose();
         if (renderer) {
           renderer.dispose();
           if (renderer.domElement.parentNode === container) {

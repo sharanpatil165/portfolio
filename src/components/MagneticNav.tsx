@@ -1,7 +1,7 @@
 "use client";
 
 import { PROFILE } from "@/data/portfolio";
-import { MagneticLink } from "./MagneticLink";
+import { RollingText } from "./RollingText";
 
 const NAV_ITEMS = [
   { label: "Work", href: "#work" },
@@ -13,27 +13,28 @@ const NAV_ITEMS = [
 export function MagneticNav() {
   return (
     <header className="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-black/[0.06]">
-      <div className="w-full max-w-[1440px] mx-auto px-[clamp(1.25rem,3.5vw,3rem)] h-14 flex items-center justify-between">
-        <MagneticLink
+      <div className="w-full max-w-[1440px] mx-auto px-[clamp(1.25rem,3.5vw,3rem)] h-16 flex items-center justify-between">
+        <RollingText
+          as="a"
           href="#top"
           className="font-mono text-[0.72rem] font-medium tracking-[0.08em] uppercase text-[#0b0b0c]"
-          strength={0.2}
         >
           {PROFILE.brandMark}
-        </MagneticLink>
+        </RollingText>
 
         <nav
           aria-label="Primary navigation"
           className="flex items-center gap-[clamp(1rem,2.5vw,2.25rem)]"
         >
           {NAV_ITEMS.map((item) => (
-            <MagneticLink
+            <RollingText
               key={item.href}
+              as="a"
               href={item.href}
               className="font-mono text-[0.6875rem] tracking-[0.08em] uppercase text-[#66666b] hover:text-[#0b0b0c] transition-colors py-1"
             >
               {item.label}
-            </MagneticLink>
+            </RollingText>
           ))}
         </nav>
 

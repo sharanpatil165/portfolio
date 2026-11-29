@@ -5,7 +5,6 @@ import {
   CURRENTLY,
   PROFILE,
   SKILLS,
-  STACK_BADGES,
 } from "@/data/portfolio";
 import { RolodexCarousel } from "./RolodexCarousel";
 
@@ -15,10 +14,10 @@ export function DarkEditorialBand() {
   return (
     <section
       id="about"
-      className="bg-[#0b0b0c] text-white py-[clamp(4rem,7vw,6.5rem)]"
+      className="relative z-10 bg-[#0b0b0c] text-white py-[clamp(4rem,7vw,6.5rem)]"
     >
       <div className="w-full max-w-[1440px] mx-auto px-[clamp(1.25rem,3.5vw,3rem)]">
-        {/* 3-Column Editorial About / Skills / Currently */}
+        {/* About / Skills / Currently */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -99,40 +98,9 @@ export function DarkEditorialBand() {
           </div>
         </motion.div>
 
-        {/* Scattered Tilted Stack Strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, ease: EASE }}
-          aria-label="Core technologies and affiliations"
-          className="flex flex-wrap items-center justify-center gap-[clamp(0.75rem,2vw,1.75rem)] my-[clamp(3.5rem,6vw,5.5rem)] py-6"
-        >
-          {STACK_BADGES.map((badge, idx) => {
-            const baseRotate =
-              idx % 3 === 0 ? -3.5 : idx % 2 === 0 ? -2 : 3.5;
-            return (
-              <motion.span
-                key={badge}
-                initial={{ rotate: baseRotate }}
-                whileHover={{
-                  rotate: 0,
-                  scale: 1.08,
-                  backgroundColor: "rgba(255,255,255,0.1)",
-                  borderColor: "rgba(255,255,255,0.45)",
-                }}
-                transition={{ type: "spring", stiffness: 320, damping: 20 }}
-                className="text-[clamp(1rem,2.2vw,1.65rem)] font-extrabold tracking-[-0.03em] uppercase text-white/90 px-4 py-1.5 border border-white/15 rounded-md bg-white/[0.03] select-none cursor-default"
-              >
-                {badge}
-              </motion.span>
-            );
-          })}
-        </motion.div>
+        <div id="education" className="h-px bg-white/12 my-[clamp(2.5rem,4vw,3.5rem)]" />
 
-        <div id="education" className="h-px bg-white/12 mb-[clamp(2.5rem,4vw,3.5rem)]" />
-
-        {/* Education + Rolodex Human Behind the Screen */}
+        {/* Education + Rolodex */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -144,7 +112,7 @@ export function DarkEditorialBand() {
             <span className="micro-label text-[#9a9aa0] block mb-4">
               Education
             </span>
-            <div className="bg-[#151517] border border-white/12 p-6 rounded">
+            <div className="bg-[#151517] border border-white/12 p-6 rounded-xl">
               <div className="text-[1.1rem] font-semibold text-white mb-1.5 tracking-[-0.015em]">
                 {PROFILE.degree}
               </div>

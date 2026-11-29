@@ -1,3 +1,4 @@
+import { CylindricalCarousel } from "@/components/CylindricalCarousel";
 import { DarkEditorialBand } from "@/components/DarkEditorialBand";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
@@ -11,6 +12,7 @@ export default function Home() {
       <main id="top" className="flex-1">
         <Hero />
         <ProjectGrid />
+        <CylindricalCarousel />
         <DarkEditorialBand />
       </main>
       <Footer />

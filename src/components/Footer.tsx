@@ -2,15 +2,20 @@
 
 import { motion } from "framer-motion";
 import { PROFILE } from "@/data/portfolio";
-import { MagneticLink } from "./MagneticLink";
+import { RollingText } from "./RollingText";
 
 export function Footer() {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <footer
       id="contact"
-      className="bg-white text-[#0b0b0c] pt-[clamp(3.5rem,6vw,5.5rem)] pb-[clamp(1.5rem,3vw,2.5rem)]"
+      className="relative z-10 bg-white text-[#0b0b0c] pt-[clamp(3.5rem,6vw,5.5rem)] pb-[clamp(1.5rem,3vw,2.5rem)]"
     >
       <div className="w-full max-w-[1440px] mx-auto px-[clamp(1.25rem,3.5vw,3rem)]">
+        {/* 3-column links row */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -22,39 +27,36 @@ export function Footer() {
             <span className="micro-label text-[#66666b] block mb-3.5">
               Social
             </span>
-            <ul className="flex flex-col gap-2 text-[0.92rem] font-medium">
+            <ul className="flex flex-col gap-2.5 text-[0.92rem] font-medium">
               <li>
-                <MagneticLink
+                <RollingText
+                  as="a"
                   href={PROFILE.githubUrl}
                   external
-                  staggerText={false}
-                  strength={0.18}
                   className="hover:opacity-55 transition-opacity"
                 >
                   GitHub — sharanpatil165
-                </MagneticLink>
+                </RollingText>
               </li>
               <li>
-                <MagneticLink
+                <RollingText
+                  as="a"
                   href={PROFILE.linkedinUrl}
                   external
-                  staggerText={false}
-                  strength={0.18}
                   className="hover:opacity-55 transition-opacity"
                 >
                   LinkedIn — Sharanabasappa Patil
-                </MagneticLink>
+                </RollingText>
               </li>
               <li>
-                <MagneticLink
+                <RollingText
+                  as="a"
                   href={PROFILE.instagramUrl}
                   external
-                  staggerText={false}
-                  strength={0.18}
                   className="hover:opacity-55 transition-opacity"
                 >
                   Instagram — @sharan_patil65
-                </MagneticLink>
+                </RollingText>
               </li>
             </ul>
           </div>
@@ -63,46 +65,26 @@ export function Footer() {
             <span className="micro-label text-[#66666b] block mb-3.5">
               Pages
             </span>
-            <ul className="flex flex-col gap-2 text-[0.92rem] font-medium">
+            <ul className="flex flex-col gap-2.5 text-[0.92rem] font-medium">
               <li>
-                <MagneticLink
-                  href="#top"
-                  staggerText={false}
-                  strength={0.18}
-                  className="hover:opacity-55 transition-opacity"
-                >
+                <RollingText as="a" href="#top" className="hover:opacity-55 transition-opacity">
                   Home
-                </MagneticLink>
+                </RollingText>
               </li>
               <li>
-                <MagneticLink
-                  href="#work"
-                  staggerText={false}
-                  strength={0.18}
-                  className="hover:opacity-55 transition-opacity"
-                >
+                <RollingText as="a" href="#work" className="hover:opacity-55 transition-opacity">
                   Selected Work
-                </MagneticLink>
+                </RollingText>
               </li>
               <li>
-                <MagneticLink
-                  href="#about"
-                  staggerText={false}
-                  strength={0.18}
-                  className="hover:opacity-55 transition-opacity"
-                >
+                <RollingText as="a" href="#about" className="hover:opacity-55 transition-opacity">
                   About &amp; Skills
-                </MagneticLink>
+                </RollingText>
               </li>
               <li>
-                <MagneticLink
-                  href="#education"
-                  staggerText={false}
-                  strength={0.18}
-                  className="hover:opacity-55 transition-opacity"
-                >
+                <RollingText as="a" href="#education" className="hover:opacity-55 transition-opacity">
                   Education
-                </MagneticLink>
+                </RollingText>
               </li>
             </ul>
           </div>
@@ -115,37 +97,43 @@ export function Footer() {
               Code, anime theories, cricket takes, or anything interesting —
               I&apos;m always happy to talk.
             </p>
-            <ul className="flex flex-col gap-2 text-[0.92rem] font-medium">
+            <ul className="flex flex-col gap-2.5 text-[0.92rem] font-medium">
               <li>
                 <span>{PROFILE.fullLocation}</span>
               </li>
               <li>
-                <MagneticLink
+                <RollingText
+                  as="a"
                   href={PROFILE.linkedinUrl}
                   external
                   className="hover:opacity-55 transition-opacity"
                 >
                   Say hello on LinkedIn →
-                </MagneticLink>
+                </RollingText>
               </li>
             </ul>
           </div>
         </motion.div>
 
-        <div className="text-[clamp(2.85rem,15.1vw,13.75rem)] font-extrabold tracking-[-0.05em] leading-[0.86] text-[#0b0b0c] whitespace-nowrap select-none mb-5">
+        {/* Edge-to-edge bold display name */}
+        <div
+          className="text-[clamp(3rem,15.5vw,14rem)] font-extrabold tracking-[-0.05em] leading-[0.86] text-[#0b0b0c] whitespace-nowrap select-none mb-5 w-full"
+        >
           {PROFILE.name}
         </div>
 
+        {/* Bottom bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-black/10">
           <span className="micro-label text-[#66666b]">
             © 2025 {PROFILE.name} · Rough draft in progress
           </span>
-          <MagneticLink
-            href="#top"
-            className="micro-label text-[#66666b] hover:text-[#0b0b0c] transition-colors"
+          <RollingText
+            as="button"
+            onClick={scrollToTop}
+            className="micro-label text-[#66666b] hover:text-[#0b0b0c] transition-colors cursor-pointer"
           >
             Back to top ↑
-          </MagneticLink>
+          </RollingText>
         </div>
       </div>
     </footer>

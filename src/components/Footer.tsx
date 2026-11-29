@@ -122,13 +122,6 @@ export function Footer() {
           </div>
         </motion.div>
 
-        {/* Edge-to-edge bold display name */}
-        <div
-          className="text-[clamp(3rem,15.5vw,14rem)] font-extrabold tracking-[-0.05em] leading-[0.86] text-[#0b0b0c] whitespace-nowrap select-none mb-5 w-full"
-        >
-          {PROFILE.name}
-        </div>
-
         {/* Bottom bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-black/10">
           <span className="micro-label text-[#66666b]">
